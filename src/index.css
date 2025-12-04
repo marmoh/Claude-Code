@@ -1,0 +1,248 @@
+/* ============================================================================
+   NeuroMetric - Styles globaux
+   Application de passation de tests neuropsychologiques
+   ============================================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   Police Inter
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ============================================================================
+   Styles de base
+   ============================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+/* ============================================================================
+   Scrollbar personnalisée
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ============================================================================
+   Focus visible
+   ============================================================================ */
+
+:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Sélection de texte
+   ============================================================================ */
+
+::selection {
+  background-color: #c7d2fe;
+  color: #312e81;
+}
+
+/* ============================================================================
+   Animations personnalisées
+   ============================================================================ */
+
+@keyframes shake {
+  10%,
+  90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%,
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+/* ============================================================================
+   Utilitaires pour les tests
+   ============================================================================ */
+
+/* Empêcher la sélection de texte pendant les tests */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Curseur personnalisé pour les zones cliquables */
+.clickable {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.clickable:active {
+  transform: scale(0.97);
+}
+
+/* ============================================================================
+   Mode tablette / tactile
+   ============================================================================ */
+
+@media (hover: none) and (pointer: coarse) {
+  /* Augmenter la taille des éléments tactiles */
+  button,
+  .clickable {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Désactiver les effets hover sur tactile */
+  .hover\:scale-105:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   Mode impression
+   ============================================================================ */
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Forcer les couleurs pour l'impression */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* ============================================================================
+   Mode sombre (préparé pour une future implémentation)
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  /* Les styles du mode sombre peuvent être ajoutés ici */
+}
+
+/* ============================================================================
+   Responsive
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* ============================================================================
+   Utilitaires de transition
+   ============================================================================ */
+
+.transition-smooth {
+  transition: all 0.2s ease-in-out;
+}
+
+.transition-colors-smooth {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
